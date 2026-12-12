@@ -69,6 +69,7 @@ window.PORTFOLIO_CONTENT = {
     "edu.coursesLabel": "Các môn đã học:",
     "edu.courses": "Cấu trúc dữ liệu & giải thuật (CSD201), OOP với Java (PRO192), Hệ cơ sở dữ liệu (DBI202), Lập trình web Java (PRJ301, HSF302), Kiểm thử phần mềm (SWT301), Dự án phần mềm (SWP391).",
     "edu.certsTitle": "Chứng chỉ",
+    "edu.coreJavaDescription": "Hoàn thành 4 khóa học về Java cơ bản, OOP, kế thừa, đa hình và thư viện Java SE.",
 
     "contact.title": "Liên hệ",
     "contact.text": "Nếu bạn đang tìm thực tập sinh Java Backend, hoặc chỉ muốn góp ý cho các dự án của mình, cứ nhắn mình nhé.",
@@ -142,6 +143,7 @@ window.PORTFOLIO_CONTENT = {
     "edu.coursesLabel": "Courses taken:",
     "edu.courses": "Data Structures & Algorithms (CSD201), OOP with Java (PRO192), Database Systems (DBI202), Java Web Development (PRJ301, HSF302), Software Testing (SWT301), Software Development Project (SWP391).",
     "edu.certsTitle": "Certificates",
+    "edu.coreJavaDescription": "Completed four courses covering Java fundamentals, object-oriented programming, inheritance, polymorphism, and the Java SE class library.",
 
     "contact.title": "Contact",
     "contact.text": "If you're hiring a Java Backend intern, or just want to give feedback on my projects, feel free to message me.",
