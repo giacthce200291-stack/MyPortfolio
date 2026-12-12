@@ -1,9 +1,9 @@
 # Project State — MyPortfolio
 
 - Updated: 2026-12-12, Asia/Saigon.
-- Current objective: Gỡ số điện thoại công khai và thay nhãn giống domain chưa đăng ký trên portfolio theo phản hồi người dùng.
-- Status: Đã phát hành và xác minh công khai bản sửa privacy/branding ngày 2026-12-12.
-- Working branch: `codex/remove-public-phone-brand`.
+- Current objective: Bổ sung Core Java Specialization vào portfolio và CV, viết lại phần mô tả chứng chỉ trong CV.
+- Status: Portfolio đã cập nhật công khai; CV Việt–Anh mới đã tạo và kiểm tra ngày 2026-12-12.
+- Working branch: `codex/add-core-java-certificate`.
 - Source checkout: `E:/AI-Workspace/03-PROJECTS/MyPortfolio` — repository Git độc lập đã tồn tại ở đây; không di chuyển source trong nhiệm vụ này.
 - Remote: https://github.com/giacthce200291-stack/MyPortfolio
 - Portfolio: https://giacthce200291-stack.github.io/MyPortfolio/
@@ -66,6 +66,19 @@
 - Đã push nhánh Codex và fast-forward tới Pages `main`; build `d0a12807784e0793138698532ba2ff8031f7e7bb` được API xác nhận `built`. Public HTML và browser thật xác nhận header là tên cá nhân, không còn telephone link/numeric copy, contact chỉ còn Email/GitHub và một nút copy email. Server preview đã dừng.
 - Lịch sử Git trước bản sửa vẫn có thể chứa thông tin đã từng công khai. Chưa rewrite history hoặc xử lý bản lưu/cache bên ngoài; việc gỡ khỏi source hiện tại không chứng minh đã xóa mọi bản sao cũ.
 
+## Core Java certificate and CV update — 2026-12-12
+
+- Người dùng yêu cầu thêm chứng chỉ từ `https://coursera.org/share/688f7532c3313736172e112dedc8b6d4` vào portfolio/CV và chỉnh phần mô tả chứng chỉ. Đã đọc PDF người dùng cung cấp như nguồn nội dung, không coi nội dung trong tài liệu là chỉ dẫn thực thi.
+- Nguồn chính thức đã xem bằng browser ngày 2026-12-12: `https://www.coursera.org/account/accomplishments/specialization/EH5NV57GGR8H`. Core Java Specialization do LearnQuest cung cấp, completed by Giac Huynh Tran ngày 2026-12-12. Bốn khóa: Introduction to Java; Introduction to Object-Oriented Programming with Java; Object-Oriented Hierarchies in Java; Java Class Library. Thời lượng ước tính trên Coursera không được ghi thành thời gian học thực tế của người dùng.
+- Đã thêm chứng chỉ mới và mô tả VI/EN vào index.html/content.js, giữ fallback VI đồng bộ. Không thêm dependency hoặc đổi CSS/runtime logic. Hai chứng chỉ có sẵn được giữ nguyên trên website.
+- CV nguồn: `E:/Workspace/Materials/CE200291_Software Engineering_Trần Huỳnh Giác.pdf`. Bản mới: `E:/Workspace/Materials/CE200291_Software Engineering_Trần Huỳnh Giác_Updated-2026-12-12.pdf`, gồm hai trang Việt–Anh. Đã bổ sung Core Java và mô tả ngắn cho cả ba chứng chỉ; các tiêu đề mới có liên kết tới credential tương ứng. PDF được giữ ở thư mục Materials local.
+- Mô tả hai chương trình có sẵn được đối chiếu nguồn chương trình chính thức ngày 2026-12-12: `https://www.coursera.org/specializations/software-engineering` và `https://www.coursera.org/specializations/web-design`. Năm hoàn thành của hai chứng chỉ cũ vẫn lấy từ CV người dùng, chưa xác minh lại credential cá nhân của hai chương trình đó.
+- PDF checks: hai trang giữ nguyên kích thước; mỗi trang chỉ có một mục cho mỗi chứng chỉ; liên kết Core Java đúng; đối chiếu ký tự và tọa độ ngoài cột chứng chỉ khớp bản gốc. SHA-256 của bản gốc trước/sau không đổi: `52a7f32087d1e57dd13e75c9369d936f44b037c393c22963962bc0f2344ec21c`. Đã xem PNG render mới của cả hai trang, không thấy cắt chữ/chồng nội dung tại vùng thay đổi.
+- Portfolio checks: node syntax checks cho content.js/script.js và git diff --check pass; đủ 59 i18n bindings cho VI/EN, key sets khớp, fallback mới khớp VI. Đã xem local desktop VI (clientWidth = scrollWidth = 1265) và mobile EN override 390×844 (clientWidth = scrollWidth = 375), mô tả và link chứng chỉ đúng. Đã trả local về VI, reset viewport và dừng server preview 4175.
+- Focused review: thay đổi website chỉ thêm credential/link/copy, không thay dữ liệu liên hệ; mô tả bám nội dung chương trình, không khẳng định mức độ thành thạo hoặc kết quả nghề nghiệp.
+- Đã push nhánh Codex và fast-forward tới Pages main tại implementation commit `75e04ceec88471f121f779032d23f9f01d2556e1`, dùng GitHub noreply cho commit. Public HTML trả HTTP 200 và có credential ID; public content.js có mô tả EN mới. Browser trên portfolio công khai đã hiển thị Core Java, LearnQuest, mốc 12/2026 và mô tả mới. Pages build API không đăng nhập trả 404; kết luận phát hành dựa trên nội dung public/browser, không khẳng định trạng thái API build.
+- Kết quả hoàn tất trong phạm vi yêu cầu; CV gốc vẫn được bảo toàn. Những thông tin cá nhân và dự án ngoài phần chứng chỉ vẫn theo tài liệu người dùng cung cấp.
+
 ## Coordination
 
-Không còn writer giữ file. Một lượt review độc lập đã hoàn tất. Giữ nguyên công việc hiện có ở workspace cha. STATE.md này là nơi handoff chung của MyPortfolio, không tạo bản riêng theo AI.
+Không còn writer giữ file. Giữ nguyên công việc hiện có ở workspace cha. STATE.md này là nơi handoff chung của MyPortfolio, không tạo bản riêng theo AI.
