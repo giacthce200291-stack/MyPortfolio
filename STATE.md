@@ -2,7 +2,7 @@
 
 - Updated: 2026-12-12, Asia/Saigon.
 - Current objective: Gỡ số điện thoại công khai và thay nhãn giống domain chưa đăng ký trên portfolio theo phản hồi người dùng.
-- Status: Bản profile/portfolio trước đã phát hành; sửa privacy/branding đã triển khai và kiểm tra local, đang cập nhật Pages.
+- Status: Đã phát hành và xác minh công khai bản sửa privacy/branding ngày 2026-12-12.
 - Working branch: `codex/remove-public-phone-brand`.
 - Source checkout: `E:/AI-Workspace/03-PROJECTS/MyPortfolio` — repository Git độc lập đã tồn tại ở đây; không di chuyển source trong nhiệm vụ này.
 - Remote: https://github.com/giacthce200291-stack/MyPortfolio
@@ -49,7 +49,7 @@
 
 ## Open issues and next action
 
-- Hoàn tất push và xác minh bản sửa privacy/branding trên Pages; không yêu cầu người dùng duyệt lại chỉnh sửa đã được yêu cầu rõ ràng.
+- Không còn mục triển khai của bản sửa privacy/branding đang chờ xử lý; lưu ý giới hạn lịch sử Git bên dưới.
 - Khi sửa hồ sơ tiếp, cập nhật cả artifact Profile README và repository profile public; giữ VI/EN/fallback đồng bộ nếu sửa copy website.
 - Nếu cần giữ các chỉ số hiệu năng, số test hoặc khẳng định thành tích cụ thể, bổ sung report/bằng chứng và ngày kiểm tra trước khi đưa vào hồ sơ.
 - Các giới hạn browser/measurement/clipboard và thông tin GPA/chứng chỉ do người dùng cung cấp ở trên vẫn chưa được xác minh độc lập đầy đủ.
@@ -63,6 +63,7 @@
 - One-off privacy check đã tái hiện fail trước sửa và pass sau sửa. Syntax checks pass; đủ 59 i18n bindings cho VI/EN và bốn fallback đồng bộ. Search current tracked files không còn giá trị điện thoại cũ hoặc nhãn header cũ; diff/whitespace checks pass.
 - Đã xem desktop và mobile override 320×844, 390×844: không thấy tràn ngang; tên không chồng controls. Cả VI/EN không có telephone link; contact chỉ còn Email/GitHub và một nút copy email. Đã xác nhận phản hồi `Copied`, trả VI và reset viewport.
 - Thay đổi chỉ ở copy/contact markup, không thêm dependency, không đổi CSS hoặc thuật toán runtime. Review tập trung xác nhận không còn payload điện thoại và không ảnh hưởng kênh liên hệ còn lại.
+- Đã push nhánh Codex và fast-forward tới Pages `main`; build `d0a12807784e0793138698532ba2ff8031f7e7bb` được API xác nhận `built`. Public HTML và browser thật xác nhận header là tên cá nhân, không còn telephone link/numeric copy, contact chỉ còn Email/GitHub và một nút copy email. Server preview đã dừng.
 - Lịch sử Git trước bản sửa vẫn có thể chứa thông tin đã từng công khai. Chưa rewrite history hoặc xử lý bản lưu/cache bên ngoài; việc gỡ khỏi source hiện tại không chứng minh đã xóa mọi bản sao cũ.
 
 ## Coordination
