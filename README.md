@@ -2,18 +2,25 @@
 
 > Minimalist, human-centric, and zero-dependency personal engineering portfolio website. Built with semantic HTML5, modern CSS3, and ES6+ Vanilla JavaScript for Software Engineering & Java Backend Intern candidate profiling.
 
+## Project context and handoff
+
+- [Project instructions](AGENTS.md).
+- [Current state and verification limits](STATE.md).
+- [GitHub profile proposal](docs/github-profile-proposal.md): nội dung đã được duyệt; xem STATE để biết trạng thái triển khai.
+- [Profile README](docs/github-profile/README.md): nội dung để xuất bản vào repository trùng GitHub username.
+
 ---
 
-## 1. Project Overview & Technical Metrics
+## 1. Kiến trúc và mục tiêu chất lượng
 
-| Metric / Dimension | Specification | Rationale & Coding Standard Compliance |
+| Hạng mục | Cơ chế hiện có / mục tiêu | Trạng thái kiểm chứng |
 | :--- | :--- | :--- |
-| **Architecture** | Single-Page Semantic Web (No Framework) | Pure Vanilla Web — Zero external runtime dependencies, minimal attack surface |
-| **Cumulative Layout Shift (CLS)** | `0.00` (Zero Shift) | CSS Grid 3-column fixed layout preventing layout thrashing during i18n toggles |
-| **First Contentful Paint (FCP)** | `< 0.3s` | Unminified total payload < 25KB, zero render-blocking script dependencies |
-| **Flash of Unstyled Content (FOUC)** | None (Eliminated) | Synchronous theme resolver executed in `<head>` before DOM render |
-| **Accessibility (a11y)** | WCAG 2.2 Level AA | Semantic landmarks, skip-link, dynamic ARIA state (`aria-pressed`, `aria-live`), contrast $\ge 4.5:1$ |
-| **Browser Compatibility** | Chrome, Edge, Firefox, Safari | Fallback pipeline for Clipboard API and private-browsing safe `localStorage` |
+| **Architecture** | Single-page HTML, CSS, Vanilla JavaScript; không có framework/runtime package dependency | Đối chiếu source; có tải web fonts từ Google Fonts |
+| **Cumulative Layout Shift (CLS)** | CSS Grid và kích thước ảnh được khai báo để hạn chế dịch chuyển; kiểm tra khi đổi VI/EN | Chưa đo CLS; không khẳng định đạt 0.00 |
+| **First Contentful Paint (FCP)** | Giữ trang nhẹ, hạn chế dependency | Chưa đo FCP/payload trên môi trường được ghi nhận |
+| **Flash of Unstyled Content (FOUC)** | Áp dụng theme trong `<head>` trước khi hiển thị nội dung | Có cơ chế trong source; chưa xác nhận mọi điều kiện tải/theme |
+| **Accessibility (a11y)** | Mục tiêu WCAG 2.2 AA; có semantic landmarks, skip-link và ARIA states | Chưa audit đầy đủ hoặc đo toàn bộ contrast; không tuyên bố đạt chuẩn |
+| **Browser Compatibility** | Mục tiêu Chrome, Edge, Firefox, Safari; có Clipboard/storage fallbacks | Chưa kiểm thử đủ bốn browser; xem STATE cho checks đã chạy |
 
 ---
 
@@ -22,7 +29,7 @@
 ```text
 MyPortfolio/
 ├── index.html         # Semantic HTML5 document, SEO metadata, a11y landmarks, FOUC blocker
-├── style.css          # CSS custom properties, responsive 1-column layout, zero-CLS grid
+├── style.css          # CSS custom properties and responsive layouts
 ├── content.js         # Decoupled i18n dictionary (Vietnamese & English data layers)
 ├── script.js          # Pure ES6+ controller: theme switcher, i18n dispatcher, resilient clipboard
 ├── .gitignore         # Strict exclusion rules for OS artifacts, IDEs, and build caches
@@ -38,7 +45,7 @@ MyPortfolio/
 flowchart TD
     A["Browser initiates HTML parsing"] --> B["<head> executes inline theme detector"]
     B --> C["Read 'portfolio_theme' from localStorage or prefers-color-scheme"]
-    C --> D["Set 'data-theme' on <html> immediately (Prevents FOUC)"]
+    C --> D["Apply initial 'data-theme' on <html>"]
     D --> E["DOM tree finishes parsing"]
     E --> F["Load content.js (window.PORTFOLIO_CONTENT dictionary)"]
     F --> G["Execute script.js IIFE"]
@@ -52,13 +59,13 @@ flowchart TD
 
 ## 4. Coding Standards Compliance
 
-Dự án áp dụng đầy đủ các nguyên tắc cốt lõi theo tiêu chuẩn `/coding-standards`:
+Các cơ chế dưới đây được thể hiện trong source; đây không phải chứng nhận tuân thủ hoặc kết quả audit:
 
 ### 4.1. Separation of Concerns (SoC)
-- **Structure (HTML):** [`index.html`](file:///D:/Workspace/Self_Learning/IT-sensei/build-cv/MyPortfolio/index.html) chỉ đảm nhận ngữ nghĩa, thẻ SEO, landmark hỗ trợ trợ năng (a11y) và các điểm neo dữ liệu qua thuộc tính `data-i18n`.
-- **Presentation (CSS):** [`style.css`](file:///D:/Workspace/Self_Learning/IT-sensei/build-cv/MyPortfolio/style.css) quản lý toàn bộ design tokens (màu sắc, spacing, typography) thông qua CSS Custom Properties. Không dùng style nội dòng (`style="..."`).
-- **Data (i18n):** [`content.js`](file:///D:/Workspace/Self_Learning/IT-sensei/build-cv/MyPortfolio/content.js) đóng vai trò Single Source of Truth cho toàn bộ văn bản hiển thị. Chỉnh sửa nội dung hoặc thêm ngôn ngữ mới không cần can thiệp vào mã nguồn HTML/CSS.
-- **Behavior (JS):** [`script.js`](file:///D:/Workspace/Self_Learning/IT-sensei/build-cv/MyPortfolio/script.js) đóng gói logic tương tác trong IIFE, không làm ô nhiễm global scope.
+- **Structure (HTML):** [index.html](index.html) chứa ngữ nghĩa, metadata, landmarks và fallback copy qua thuộc tính `data-i18n`.
+- **Presentation (CSS):** [style.css](style.css) quản lý màu sắc, spacing, typography và responsive layouts.
+- **Data (i18n):** [content.js](content.js) chứa dictionary VI/EN. Khi đổi copy, giữ fallback HTML đồng bộ với bản VI.
+- **Behavior (JS):** [script.js](script.js) đóng gói logic tương tác trong IIFE.
 
 ### 4.2. Immutability & Clean State Handling
 - Cấu hình và hằng số tĩnh được khai báo `const` bằng định dạng UPPER_SNAKE_CASE ở đầu file (`STORAGE_KEYS`, `SUPPORTED_LANGUAGES`, `COPY_FEEDBACK_MS`).
@@ -83,7 +90,7 @@ function applyLanguage(language) {
 - **Clipboard Fallback hai tầng:**
   1. Tầng 1: Sử dụng Modern Asynchronous Clipboard API (`navigator.clipboard.writeText`).
   2. Tầng 2: Nếu bị chặn quyền hoặc chạy qua giao thức `file://`, tự động fallback sang `document.execCommand('copy')` với một thẻ `<textarea>` ẩn tạm thời.
-- **Fallback ảnh đại diện:** Thẻ `<img>` tích hợp handler `onerror` để tự động đổi sang đường dẫn dự phòng nếu `images/avatar.png` chưa được sao chép.
+- **Ảnh đại diện:** [images/avatar.png](images/avatar.png) đã có trong repository; kiểm tra ảnh tải được sau khi thay asset hoặc đường dẫn. Chưa có ảnh fallback dự phòng được version trong repo.
 
 ### 4.5. Zero Magic Numbers & Explicit Identifiers
 - Mọi giá trị số đều được gán nhãn định danh cụ thể:
@@ -115,11 +122,9 @@ npx serve .
 
 ## 6. Asset Setup (Cấu hình ảnh đại diện)
 
-Chạy lệnh sau trong PowerShell để đưa ảnh đại diện vào đúng vị trí:
-```powershell
-New-Item -ItemType Directory -Force -Path "images"
-Copy-Item "..\exec-a46bb1da-b08e-4880-b7bb-cc45b82c7317.png" -Destination "images\avatar.png"
-```
+Ảnh đang dùng là [images/avatar.png](images/avatar.png), đã được lưu trong Git. Checkout mới có thể dùng ngay, không cần sao chép từ file scratch bên ngoài repo.
+
+Khi thay ảnh, dùng ảnh của bạn và giữ tên `images/avatar.png`, hoặc cập nhật `src` trong `index.html`. Kiểm tra lại trên desktop/mobile sau khi thay.
 
 ---
 

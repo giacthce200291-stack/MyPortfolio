@@ -73,7 +73,7 @@
           Sinh viên Kỹ thuật Phần mềm, đang tìm chỗ thực tập Java Backend
         </p>
         <p data-i18n="hero.intro">
-          Mình học ở FPT University Cần Thơ và thích những phần backend mà người dùng không bao giờ nhìn thấy: một giao dịch không bị trừ tiền hai lần, kho hàng không bán lố, tài khoản admin không bị dò mật khẩu. Hai học kỳ vừa rồi mình làm một web bán sách từ đầu — lần đầu bằng Servlet và JDBC thuần, lần sau làm lại bằng Spring Boot.
+          Mình quan tâm đến backend xử lý thanh toán, giữ nhất quán tồn kho và bảo vệ quyền truy cập. Qua các dự án nhóm, mình đã làm việc với Servlet/JDBC và Spring Boot.
         </p>
         <p class="hero-actions">
           <a class="button button-primary" href="#projects" data-i18n="hero.ctaProjects">Xem dự án</a>
@@ -99,7 +99,7 @@
         Mình bắt đầu với Servlet và JDBC thuần, nên phải tự tay mở transaction, commit, rollback và gom batch. Nhờ vậy khi chuyển sang Spring Boot mình biết @Transactional và JPA đang làm gì phía sau, thay vì dùng cho có.
       </p>
       <p data-i18n="about.p2">
-        Mình có dùng AI khi code, nhưng luôn viết đặc tả và test trước rồi mới nhờ AI, và đọc lại từng đoạn nó sinh ra. Cũng nhờ thói quen đó mà dự án mới có hơn 150 test.
+        Mình dùng AI để hỗ trợ code, kết hợp với đặc tả, kiểm thử và việc đọc lại mã được tạo ra.
       </p>
     </section>
 
@@ -141,10 +141,10 @@
           Bản làm lại của v1.0 bằng Spring Boot, có thanh toán VNPay, phân quyền và quản lý kho.
         </p>
         <ul>
-          <li data-i18n="p1.b1">Thanh toán VNPay: kiểm tra chữ ký HMAC-SHA512 của IPN và xử lý idempotent để một giao dịch gửi về hai lần vẫn chỉ được ghi một lần. Khi trừ kho thì khóa các dòng sản phẩm theo thứ tự ID tăng dần, nên hai đơn mua chéo nhau không bị deadlock hay bán vượt tồn kho.</li>
+          <li data-i18n="p1.b1">Thanh toán VNPay: kiểm tra chữ ký HMAC-SHA512 của IPN và xử lý thông báo lặp theo hướng idempotent. Khi trừ kho, khóa các dòng sản phẩm theo thứ tự ID tăng dần để hạn chế rủi ro deadlock và giữ nhất quán tồn kho.</li>
           <li data-i18n="p1.b2">Đăng nhập và phân quyền: 4 vai trò, tự khóa tạm tài khoản Admin khi nhập sai nhiều lần, và thu hồi phiên đăng nhập ngay lập tức bằng SessionRegistry.</li>
           <li data-i18n="p1.b3">Audit log bằng Spring AOP (có che dữ liệu nhạy cảm) cùng vài job chạy nền: đối soát thanh toán, hoàn kho cho đơn hết hạn, dọn phiên cũ.</li>
-          <li data-i18n="p1.b4">Viết hơn 150 test bằng JUnit 5, Mockito và MockMvc, tập trung vào thanh toán, xử lý đồng thời và bảo mật.</li>
+          <li data-i18n="p1.b4">Viết test bằng JUnit 5, Mockito và MockMvc cho các luồng thanh toán, xử lý đồng thời và bảo mật.</li>
         </ul>
         <p class="project-stack">
           <span data-i18n="ui.stack">Công nghệ:</span>

@@ -23,14 +23,14 @@ window.PORTFOLIO_CONTENT = {
 
     "hero.greeting": "Chào bạn, mình là",
     "hero.role": "Sinh viên Kỹ thuật Phần mềm, đang tìm chỗ thực tập Java Backend",
-    "hero.intro": "Mình học ở FPT University Cần Thơ và thích những phần backend mà người dùng không bao giờ nhìn thấy: một giao dịch không bị trừ tiền hai lần, kho hàng không bán lố, tài khoản admin không bị dò mật khẩu. Hai học kỳ vừa rồi mình làm một web bán sách từ đầu — lần đầu bằng Servlet và JDBC thuần, lần sau làm lại bằng Spring Boot.",
+    "hero.intro": "Mình quan tâm đến backend xử lý thanh toán, giữ nhất quán tồn kho và bảo vệ quyền truy cập. Qua các dự án nhóm, mình đã làm việc với Servlet/JDBC và Spring Boot.",
     "hero.ctaProjects": "Xem dự án",
     "hero.ctaContact": "Liên hệ mình",
     "hero.location": "Ninh Kiều, Cần Thơ",
 
     "about.title": "Về mình",
     "about.p1": "Mình bắt đầu với Servlet và JDBC thuần, nên phải tự tay mở transaction, commit, rollback và gom batch. Nhờ vậy khi chuyển sang Spring Boot mình biết @Transactional và JPA đang làm gì phía sau, thay vì dùng cho có.",
-    "about.p2": "Mình có dùng AI khi code, nhưng luôn viết đặc tả và test trước rồi mới nhờ AI, và đọc lại từng đoạn nó sinh ra. Cũng nhờ thói quen đó mà dự án mới có hơn 150 test.",
+    "about.p2": "Mình dùng AI để hỗ trợ code, kết hợp với đặc tả, kiểm thử và việc đọc lại mã được tạo ra.",
 
     "skills.title": "Kỹ năng",
     "skills.foundation.label": "Nền tảng",
@@ -45,10 +45,10 @@ window.PORTFOLIO_CONTENT = {
     "p1.title": "AureliaBooks v2.0 — web bán sách và quản lý kho",
     "p1.meta": "SWP391 · 07/2026 – nay · phụ trách bảo mật, thanh toán và các dịch vụ nền",
     "p1.summary": "Bản làm lại của v1.0 bằng Spring Boot, có thanh toán VNPay, phân quyền và quản lý kho.",
-    "p1.b1": "Thanh toán VNPay: kiểm tra chữ ký HMAC-SHA512 của IPN và xử lý idempotent để một giao dịch gửi về hai lần vẫn chỉ được ghi một lần. Khi trừ kho thì khóa các dòng sản phẩm theo thứ tự ID tăng dần, nên hai đơn mua chéo nhau không bị deadlock hay bán vượt tồn kho.",
+    "p1.b1": "Thanh toán VNPay: kiểm tra chữ ký HMAC-SHA512 của IPN và xử lý thông báo lặp theo hướng idempotent. Khi trừ kho, khóa các dòng sản phẩm theo thứ tự ID tăng dần để hạn chế rủi ro deadlock và giữ nhất quán tồn kho.",
     "p1.b2": "Đăng nhập và phân quyền: 4 vai trò, tự khóa tạm tài khoản Admin khi nhập sai nhiều lần, và thu hồi phiên đăng nhập ngay lập tức bằng SessionRegistry.",
     "p1.b3": "Audit log bằng Spring AOP (có che dữ liệu nhạy cảm) cùng vài job chạy nền: đối soát thanh toán, hoàn kho cho đơn hết hạn, dọn phiên cũ.",
-    "p1.b4": "Viết hơn 150 test bằng JUnit 5, Mockito và MockMvc, tập trung vào thanh toán, xử lý đồng thời và bảo mật.",
+    "p1.b4": "Viết test bằng JUnit 5, Mockito và MockMvc cho các luồng thanh toán, xử lý đồng thời và bảo mật.",
 
     "p2.title": "AureliaBooks v1.0 — quản lý đơn hàng, đổi trả và tồn kho",
     "p2.meta": "PRJ301 · 04/2026 – 07/2026 · phụ trách phần đơn hàng, đổi trả và checkout",
@@ -97,14 +97,14 @@ window.PORTFOLIO_CONTENT = {
 
     "hero.greeting": "Hi, I'm",
     "hero.role": "Software Engineering student, looking for a Java Backend internship",
-    "hero.intro": "I study at FPT University Can Tho and I like the backend parts users never see: a payment that is never charged twice, stock that never oversells, an admin account that can't be brute-forced. Over the last two semesters I built a bookstore from scratch — first with plain Servlets and JDBC, then again with Spring Boot.",
+    "hero.intro": "I'm interested in backend work involving payments, inventory consistency and access control. Through team projects, I've worked with Servlet/JDBC and Spring Boot.",
     "hero.ctaProjects": "See my projects",
     "hero.ctaContact": "Get in touch",
     "hero.location": "Ninh Kieu, Can Tho",
 
     "about.title": "About me",
     "about.p1": "I started with plain Servlets and JDBC, so I had to open transactions, commit, roll back and batch statements by hand. That's why, after moving to Spring Boot, I know what @Transactional and JPA are doing underneath instead of using them blindly.",
-    "about.p2": "I do use AI when coding, but I write the spec and the tests first, then ask the AI, and I read every piece it generates. That habit is also why the newer project has more than 150 tests.",
+    "about.p2": "I use AI to support coding, alongside specifications, tests and reviewing the generated code.",
 
     "skills.title": "Skills",
     "skills.foundation.label": "Foundations",
@@ -119,10 +119,10 @@ window.PORTFOLIO_CONTENT = {
     "p1.title": "AureliaBooks v2.0 — bookstore and warehouse management",
     "p1.meta": "SWP391 · 07/2026 – present · in charge of security, payments and platform services",
     "p1.summary": "A rebuild of v1.0 on Spring Boot, with VNPay payments, role-based access and inventory management.",
-    "p1.b1": "VNPay payments: verify the HMAC-SHA512 signature of the IPN and handle it idempotently, so a notification delivered twice is still recorded once. When deducting stock, product rows are locked in ascending ID order, so two orders buying the same items in opposite order can't deadlock or oversell.",
+    "p1.b1": "VNPay payments: verify IPN signatures with HMAC-SHA512 and handle repeated notifications idempotently. Product rows are locked in ascending ID order during stock deduction to reduce deadlock risk and maintain inventory consistency.",
     "p1.b2": "Login and access control: 4 roles, a temporary lockout for the Admin account after repeated failed logins, and instant session revocation through SessionRegistry.",
     "p1.b3": "An audit log built with Spring AOP (sensitive data is masked) plus a few background jobs: payment reconciliation, restoring stock for expired orders, and cleaning up stale sessions.",
-    "p1.b4": "Wrote 150+ tests with JUnit 5, Mockito and MockMvc, focused on payments, concurrency and security.",
+    "p1.b4": "Wrote tests with JUnit 5, Mockito and MockMvc for payments, concurrency and security flows.",
 
     "p2.title": "AureliaBooks v1.0 — order, return and inventory management",
     "p2.meta": "PRJ301 · 04/2026 – 07/2026 · in charge of orders, returns and checkout",
