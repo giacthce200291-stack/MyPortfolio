@@ -1,6 +1,6 @@
 /* ==========================================================================
    script.js — phần tương tác, viết bằng JavaScript thuần.
-   Làm 3 việc: đổi ngôn ngữ VI/EN, đổi giao diện sáng/tối, sao chép email/SĐT.
+   Làm 3 việc: đổi ngôn ngữ VI/EN, đổi giao diện sáng/tối, sao chép email.
    ========================================================================== */
 
 (() => {

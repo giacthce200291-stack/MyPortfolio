@@ -1,9 +1,9 @@
 # Project State — MyPortfolio
 
 - Updated: 2026-12-12, Asia/Saigon.
-- Current objective: Hoàn tất GitHub profile và đồng bộ nội dung portfolio theo bản đã duyệt.
-- Status: Đã triển khai và xác minh công khai ngày 2026-12-12; các giới hạn kiểm tra được ghi bên dưới.
-- Working branch: `codex/polish-github-profile`.
+- Current objective: Gỡ số điện thoại công khai và thay nhãn giống domain chưa đăng ký trên portfolio theo phản hồi người dùng.
+- Status: Bản profile/portfolio trước đã phát hành; sửa privacy/branding đã triển khai và kiểm tra local, đang cập nhật Pages.
+- Working branch: `codex/remove-public-phone-brand`.
 - Source checkout: `E:/AI-Workspace/03-PROJECTS/MyPortfolio` — repository Git độc lập đã tồn tại ở đây; không di chuyển source trong nhiệm vụ này.
 - Remote: https://github.com/giacthce200291-stack/MyPortfolio
 - Portfolio: https://giacthce200291-stack.github.io/MyPortfolio/
@@ -49,10 +49,21 @@
 
 ## Open issues and next action
 
-- Không còn mục triển khai trong phạm vi bản đã duyệt đang chờ người dùng xử lý.
+- Hoàn tất push và xác minh bản sửa privacy/branding trên Pages; không yêu cầu người dùng duyệt lại chỉnh sửa đã được yêu cầu rõ ràng.
 - Khi sửa hồ sơ tiếp, cập nhật cả artifact Profile README và repository profile public; giữ VI/EN/fallback đồng bộ nếu sửa copy website.
 - Nếu cần giữ các chỉ số hiệu năng, số test hoặc khẳng định thành tích cụ thể, bổ sung report/bằng chứng và ngày kiểm tra trước khi đưa vào hồ sơ.
 - Các giới hạn browser/measurement/clipboard và thông tin GPA/chứng chỉ do người dùng cung cấp ở trên vẫn chưa được xác minh độc lập đầy đủ.
+
+## Privacy and branding correction — 2026-12-12
+
+- Người dùng yêu cầu xử lý việc lộ số điện thoại và nhãn header trông như custom domain, trong khi website dùng GitHub Pages.
+- Root cause: thông tin gọi/copy điện thoại được hardcode trong HTML; nhãn header chỉ là text, không phải cấu hình DNS hoặc Pages domain.
+- Đã gỡ toàn bộ dòng điện thoại, `tel:` và numeric copy payload trong HTML, bỏ translation key không còn dùng ở cả VI/EN. Email và GitHub vẫn là kênh liên hệ. Không ghi lại số điện thoại vào tài liệu này.
+- Đã thay header bằng `Trần Huỳnh Giác`, giữ liên kết `#top`; URL GitHub Pages giữ nguyên. Sửa mô tả copy trong comment/README tương ứng.
+- One-off privacy check đã tái hiện fail trước sửa và pass sau sửa. Syntax checks pass; đủ 59 i18n bindings cho VI/EN và bốn fallback đồng bộ. Search current tracked files không còn giá trị điện thoại cũ hoặc nhãn header cũ; diff/whitespace checks pass.
+- Đã xem desktop và mobile override 320×844, 390×844: không thấy tràn ngang; tên không chồng controls. Cả VI/EN không có telephone link; contact chỉ còn Email/GitHub và một nút copy email. Đã xác nhận phản hồi `Copied`, trả VI và reset viewport.
+- Thay đổi chỉ ở copy/contact markup, không thêm dependency, không đổi CSS hoặc thuật toán runtime. Review tập trung xác nhận không còn payload điện thoại và không ảnh hưởng kênh liên hệ còn lại.
+- Lịch sử Git trước bản sửa vẫn có thể chứa thông tin đã từng công khai. Chưa rewrite history hoặc xử lý bản lưu/cache bên ngoài; việc gỡ khỏi source hiện tại không chứng minh đã xóa mọi bản sao cũ.
 
 ## Coordination
 

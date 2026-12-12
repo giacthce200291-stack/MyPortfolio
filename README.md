@@ -182,5 +182,5 @@ Trước khi bàn giao hoặc gửi link cho nhà tuyển dụng, thực hiện 
 - [ ] **Lighthouse Audit:** Đạt điểm $\ge 95$ trên cả 4 tiêu chí (Performance, Accessibility, Best Practices, SEO).
 - [ ] **Layout Shift Check (CLS):** Nhấp chuyển đổi liên tục giữa nút `VI` và `EN`; các phần tử trên thanh điều hướng không bị xê dịch vị trí (0px shift).
 - [ ] **FOUC Prevention:** Kích hoạt Dark mode, làm mới trang (F5); giao diện không bị giật nháy màu trắng trước khi vẽ dark theme.
-- [ ] **Clipboard Feedback:** Bấm nút `Sao chép` tại Email/SĐT; thông báo trạng thái xuất hiện đúng 2 giây rồi tự biến mất (`aria-live="polite"`).
+- [ ] **Clipboard Feedback:** Bấm nút `Sao chép` tại Email; thông báo trạng thái xuất hiện rồi tự biến mất (`aria-live="polite"`).
 - [ ] **Security & Outbound Links:** Tất cả liên kết ra bên ngoài (GitHub, chứng chỉ Coursera) đều có thuộc tính `target="_blank"` và `rel="noopener noreferrer"`.

@@ -73,7 +73,6 @@ window.PORTFOLIO_CONTENT = {
     "contact.title": "Liên hệ",
     "contact.text": "Nếu bạn đang tìm thực tập sinh Java Backend, hoặc chỉ muốn góp ý cho các dự án của mình, cứ nhắn mình nhé.",
     "contact.email": "Email",
-    "contact.phone": "Điện thoại",
     "contact.github": "GitHub",
 
     "footer.text": "© 2026 Trần Huỳnh Giác. Viết bằng HTML, CSS và JavaScript thuần."
@@ -147,7 +146,6 @@ window.PORTFOLIO_CONTENT = {
     "contact.title": "Contact",
     "contact.text": "If you're hiring a Java Backend intern, or just want to give feedback on my projects, feel free to message me.",
     "contact.email": "Email",
-    "contact.phone": "Phone",
     "contact.github": "GitHub",
 
     "footer.text": "© 2026 Tran Huynh Giac. Written in plain HTML, CSS and JavaScript."
