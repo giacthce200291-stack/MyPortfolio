@@ -7,7 +7,7 @@
 - [Project instructions](AGENTS.md).
 - [Current state and verification limits](STATE.md).
 - [GitHub profile proposal](docs/github-profile-proposal.md): nội dung đã được duyệt; xem STATE để biết trạng thái triển khai.
-- [Profile README](docs/github-profile/README.md): nội dung để xuất bản vào repository trùng GitHub username.
+- [Profile README](docs/github-profile/README.md): nội dung đã xuất bản tại [GitHub profile](https://github.com/giacthce200291-stack).
 
 ---
 

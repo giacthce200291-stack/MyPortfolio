@@ -44,12 +44,12 @@
 
 **Interfaces:** Consumes files đã kiểm tra; produces commit/remote/profile/Pages evidence.
 
-- [ ] Một reviewer độc lập đọc toàn bộ diff và kiểm tra theo Ponytail; xử lý phát hiện có ảnh hưởng thực tế, không chạy review vòng lặp.
-- [ ] Commit đúng file thuộc nhiệm vụ trên nhánh Codex; dùng Conventional Commits.
-- [ ] Cập nhật name, bio, location, website; tạo/cập nhật repository Profile README bằng công cụ đã có. Kiểm tra identity trước mutation; expected: đúng tài khoản và nội dung.
-- [ ] Push nhánh portfolio; hoàn tất publication trong phạm vi “Proceed” đã duyệt bằng workflow repository, bảo toàn remote changes; không force push.
-- [ ] Sắp pinned repositories qua UI đã đăng nhập nếu khả dụng; nếu cần đăng nhập thủ công, hoàn thành phần độc lập trước khi handoff.
-- [ ] Đối chiếu public profile/API và Pages, cập nhật STATE/registry và báo chính xác các phần chưa kiểm tra.
+- [x] Một reviewer độc lập đọc toàn bộ diff và kiểm tra theo Ponytail; xử lý phát hiện có ảnh hưởng thực tế, không chạy review vòng lặp.
+- [x] Commit đúng file thuộc nhiệm vụ trên nhánh Codex; dùng Conventional Commits.
+- [x] Cập nhật name, bio, location, website; tạo/cập nhật repository Profile README bằng công cụ đã có. Kiểm tra identity trước mutation; expected: đúng tài khoản và nội dung.
+- [x] Push nhánh portfolio; hoàn tất publication trong phạm vi “Proceed” đã duyệt bằng workflow repository, bảo toàn remote changes; không force push.
+- [x] Sắp pinned repositories qua UI đã đăng nhập nếu khả dụng; nếu cần đăng nhập thủ công, hoàn thành phần độc lập trước khi handoff.
+- [x] Đối chiếu public profile/API và Pages, cập nhật STATE/registry và báo chính xác các phần chưa kiểm tra.
 
 ## Execution notes
 

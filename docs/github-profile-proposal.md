@@ -1,7 +1,7 @@
 # Đề xuất hoàn thiện GitHub profile và nội dung portfolio
 
 - Ngày: 2026-12-12, Asia/Saigon.
-- Trạng thái: người dùng duyệt toàn bộ bằng “Proceed” ngày 2026-12-12; đang triển khai, chưa xác nhận publication. Bản dưới ghi lại nội dung đã duyệt.
+- Trạng thái: người dùng duyệt toàn bộ bằng “Proceed” ngày 2026-12-12; đã triển khai và xác minh GitHub profile/portfolio công khai. Các mục bên dưới giữ snapshot đề xuất đã duyệt; xem STATE.md để biết kết quả thực tế và giới hạn kiểm tra.
 - Tài khoản: [giacthce200291-stack](https://github.com/giacthce200291-stack).
 - Nguồn nội dung cá nhân: `content.js`, `index.html` trong repository MyPortfolio; đây là thông tin người dùng cung cấp.
 
